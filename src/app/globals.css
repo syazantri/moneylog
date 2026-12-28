@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-hand: var(--font-gaegu), "Comic Sans MS", cursive;
+
+  --color-ink: #4a3530;
+  --color-muted: #745a50;
+  --color-sun: #ffe99a;
+  --color-berry: #e8536f;
+
+  /* Each person has a background, a bar and a dot colour. */
+  --color-sasa: #ffb8c6;
+  --color-sasa-bar: #ff94a9;
+  --color-sasa-dot: #ff7f98;
+  --color-dova: #a9d3f5;
+  --color-dova-bar: #7db9ea;
+  --color-dova-dot: #4a9fe0;
+}
+
+/* Screens too short for the full-size add form. */
+@custom-variant short (@media (max-height: 820px));
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-tight font-semibold text-ink;
+  }
+  button:not(:disabled),
+  a,
+  summary {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-ink;
+  }
+}
