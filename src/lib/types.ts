@@ -1,5 +1,8 @@
 export type PersonId = "sasa" | "dova";
 
+/** For screens that show before the database has answered. */
+export const PERSON_NAMES: Record<PersonId, string> = { sasa: "Sasa", dova: "Dova" };
+
 export type Person = {
   id: PersonId;
   name: string;

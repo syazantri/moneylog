@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { choosePerson } from "@/app/actions";
 import { Character } from "@/components/character";
 import { personStyle } from "@/components/person-style";
+import { SubmitButton } from "@/components/submit-button";
 import { getPeople } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Who's this? · moneylog" };
@@ -16,7 +17,7 @@ export default async function WhoPage() {
       </div>
       <form action={choosePerson} className="flex flex-1">
         {people.map((person) => (
-          <button
+          <SubmitButton
             key={person.id}
             name="who"
             value={person.id}
@@ -26,7 +27,7 @@ export default async function WhoPage() {
               <Character person={person} className="size-30" />
             </span>
             {person.name}
-          </button>
+          </SubmitButton>
         ))}
       </form>
     </main>

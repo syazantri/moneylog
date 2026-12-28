@@ -1,8 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition } from "react";
 import { deleteExpense } from "@/app/actions";
+import { Dots } from "./loading";
 
 /** Asks once more before deleting. `leave` goes back to that day afterwards. */
 export function DeleteButton({
@@ -14,7 +15,6 @@ export function DeleteButton({
   className: string;
   leave?: boolean;
 }) {
-  const router = useRouter();
   const [sure, setSure] = useState(false);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -22,10 +22,10 @@ export function DeleteButton({
   const remove = () =>
     startTransition(async () => {
       try {
-        const result = await deleteExpense(id);
-        if ("error" in result) setError(result.error);
-        else if (leave) router.replace(result.goTo);
-      } catch {
+        const problem = await deleteExpense(id, leave);
+        if (problem) setError(problem.error);
+      } catch (error) {
+        unstable_rethrow(error); // going to the next screen counts as a throw
         setError("Try again");
       }
     });
@@ -38,7 +38,7 @@ export function DeleteButton({
       onBlur={() => setSure(false)}
       className={`h-14 flex-none rounded-full px-5.5 text-lg font-extrabold disabled:opacity-60 ${sure ? "bg-berry text-white" : className}`}
     >
-      {pending ? "Deleting" : error || (sure ? "Really delete?" : "Delete")}
+      {pending ? <Dots label="Deleting" /> : error || (sure ? "Really delete?" : "Delete")}
     </button>
   );
 }

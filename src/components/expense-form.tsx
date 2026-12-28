@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition } from "react";
 import { addExpense, updateExpense } from "@/app/actions";
 import type { Suggestion } from "@/lib/data";
@@ -12,6 +12,7 @@ import { MAX_DESCRIPTION, MAX_TITLE } from "@/lib/validate";
 import { Character } from "./character";
 import { DeleteButton } from "./delete-button";
 import { Icon } from "./icons";
+import { Dots } from "./loading";
 import { personStyle } from "./person-style";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "000", "0"];
@@ -37,7 +38,6 @@ export function ExpenseForm({
   expense?: Expense;
   backHref: string;
 }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
 
@@ -97,12 +97,12 @@ export function ExpenseForm({
     setError("");
     startTransition(async () => {
       try {
-        const result = expense
+        const problem = expense
           ? await updateExpense(expense.id, input)
           : await addExpense(input);
-        if ("error" in result) setError(result.error);
-        else router.replace(result.goTo);
-      } catch {
+        if (problem) setError(problem.error);
+      } catch (error) {
+        unstable_rethrow(error); // going to the next screen counts as a throw
         setError("That didn't save. Check your internet and try again.");
       }
     });
@@ -117,7 +117,7 @@ export function ExpenseForm({
         : "Time is optional for yesterday.";
 
   return (
-    <div className={`min-h-dvh ${personStyle[me.id].bg}`}>
+    <div className="min-h-dvh">
       <form
         noValidate
         onChange={() => setError("")}
@@ -381,7 +381,7 @@ export function ExpenseForm({
               disabled={pending}
               className="h-14 flex-1 rounded-full bg-ink text-xl font-extrabold text-white disabled:opacity-70 short:h-12"
             >
-              {pending ? "Saving" : expense ? "Save changes" : "Save it"}
+              {pending ? <Dots label="Saving" /> : expense ? "Save changes" : "Save it"}
             </button>
           </div>
         </div>

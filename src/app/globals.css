@@ -16,6 +16,23 @@
   --color-dova: #a9d3f5;
   --color-dova-bar: #7db9ea;
   --color-dova-dot: #4a9fe0;
+
+  --animate-hop: hop 720ms ease-in-out infinite;
+  --animate-appear: appear 200ms ease-out 150ms both;
+
+  @keyframes hop {
+    0%, 60%, 100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-22%);
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 /* Screens too short for the full-size add form. */

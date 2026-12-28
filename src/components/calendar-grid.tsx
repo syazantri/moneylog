@@ -2,6 +2,7 @@ import Link from "next/link";
 import { daysInMonth, longDate, shortDate, weekdayIndex } from "@/lib/dates";
 import { computeStreak } from "@/lib/streak";
 import type { Checkin, Person } from "@/lib/types";
+import { TapGlow } from "./loading";
 import { personStyle } from "./person-style";
 import { doneLookup } from "./streak-banner";
 
@@ -60,8 +61,9 @@ export function CalendarGrid({
               style={style}
               aria-label={longDate(day) + status}
               aria-current={day === selected ? "date" : undefined}
-              className={`${box} font-extrabold aria-[current=date]:bg-sun`}
+              className={`${box} relative isolate font-extrabold aria-[current=date]:bg-sun`}
             >
+              <TapGlow className="rounded-2xl" />
               {number}
               {showDots && (
                 <span className="flex gap-[3px]">

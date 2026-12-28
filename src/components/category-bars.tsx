@@ -1,5 +1,5 @@
-import type { MonthTotals } from "@/lib/data";
 import { rupiah } from "@/lib/money";
+import type { MonthTotals } from "@/lib/totals";
 import { categoryName, type Person } from "@/lib/types";
 import { Icon } from "./icons";
 import { personStyle } from "./person-style";
