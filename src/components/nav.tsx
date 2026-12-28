@@ -11,9 +11,11 @@ export function Nav({ me, active, addHref = "/add" }: { me: Person; active: Tab;
     <Link
       href={href}
       aria-current={tab === active ? "page" : undefined}
-      className="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-sm font-extrabold text-muted aria-[current=page]:text-ink"
+      className="group flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-sm font-extrabold text-muted aria-[current=page]:text-ink"
     >
-      {icon}
+      <span className="grid h-8 w-full max-w-14 place-items-center rounded-full group-aria-[current=page]:bg-sun">
+        {icon}
+      </span>
       {label}
     </Link>
   );
