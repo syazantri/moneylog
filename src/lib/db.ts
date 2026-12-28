@@ -9,6 +9,7 @@ function connect() {
     ssl: local ? false : "require",
     prepare: false, // Supabase's transaction pooler doesn't keep prepared statements
     max: 3,
+    max_pipeline: 1, // the pooler stalls when queries share a connection, so extra ones wait
     idle_timeout: 20,
     connect_timeout: 10,
   });
