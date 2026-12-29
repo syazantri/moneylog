@@ -16,7 +16,7 @@ Next.js, TypeScript, Tailwind CSS and Supabase Postgres.
 
 3. **Open your link** once on each phone and laptop: `https://your-site/k/<LINK_CODE>`. Then tap your name.
 
-Pick Singapore for the Supabase project and for the Vercel function region, so every tap doesn't cross the ocean twice.
+**Keep both in the same region.** This matters most for speed. Check the region in Supabase, then pick the matching one in Vercel under Settings > Functions, and redeploy. Singapore is the closest to you both.
 
 Keep `LINK_CODE` and `DATABASE_URL` out of the repository. If the link leaks, change `LINK_CODE` and redeploy: every device is locked out until it opens the new link.
 

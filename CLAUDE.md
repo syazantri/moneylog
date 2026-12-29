@@ -33,6 +33,13 @@ A shared expense diary for two people, Sasa and Dova. Sasa owns this repo and ha
 - Only the server talks to Postgres, through `src/lib/db.ts`. Row level security is on with no policies, which keeps Supabase's public API shut.
 - `npm run dev` uses whatever `DATABASE_URL` is in `.env.local`. If that's the live database, test expenses are real ones, so ask before adding or deleting any.
 
+## Speed
+
+- The slow part is each trip between Vercel and Supabase, so keep both in the same region and make as few trips as possible.
+- Today, Calendar and Month load through one query, `getSnapshot` in `src/lib/data.ts`. Add to that query instead of making a second one.
+- The tabs and the add screen are fetched before they're tapped. `AutoRefresh` keeps them at most a minute old.
+- Every screen that loads data has a `loading.tsx`. Links that only change `?day=` or `?month=` don't trigger it, so they use `TapGlow`. Busy buttons use `Dots`.
+
 ## Look
 
 Cute and chill, inspired by the Setlog app but with its own identity. The mockup was approved, so keep to it unless Sasa asks for a change.

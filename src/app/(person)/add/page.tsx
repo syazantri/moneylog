@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { AutoRefresh } from "@/components/auto-refresh";
 import { ExpenseForm } from "@/components/expense-form";
-import { getSuggestions, getViewer } from "@/lib/data";
+import { getSuggestions, getViewer, getViewerId } from "@/lib/data";
 import { isDay } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "Add expense · moneylog" };
 
 export default async function AddPage({ searchParams }: PageProps<"/add">) {
-  const { me } = await getViewer();
+  const id = await getViewerId();
+  const [{ me }, suggestions] = await Promise.all([getViewer(), getSuggestions(id)]);
   const { day } = await searchParams;
   const startDay = isDay(day) && day < me.today ? day : me.today;
   const backHref =
@@ -18,10 +18,9 @@ export default async function AddPage({ searchParams }: PageProps<"/add">) {
         : `/calendar?day=${startDay}`;
   return (
     <main>
-      <AutoRefresh />
       <ExpenseForm
         me={me}
-        suggestions={await getSuggestions(me.id)}
+        suggestions={suggestions}
         startDay={startDay}
         backHref={backHref}
       />

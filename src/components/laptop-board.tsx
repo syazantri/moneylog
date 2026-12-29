@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { longDate, monthOf, weekday } from "@/lib/dates";
-import type { MonthTotals } from "@/lib/data";
 import { rupiah } from "@/lib/money";
+import type { MonthTotals } from "@/lib/totals";
 import type { Checkin, Person } from "@/lib/types";
 import { CalendarGrid } from "./calendar-grid";
 import { CategoryBars } from "./category-bars";
@@ -52,6 +52,7 @@ export function LaptopBoard({
         <StreakBanner me={me} partner={partner} people={people} checkins={checkins} wide />
         <Link
           href={isToday ? "/add" : `/add?day=${day}`}
+          prefetch
           className="flex min-h-14.5 items-center gap-2 rounded-full bg-ink px-6.5 text-[19px] font-extrabold text-white"
         >
           <Icon name="plus" className="size-6.5" />

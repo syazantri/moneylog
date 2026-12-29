@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { markNoSpending, undoNoSpending } from "@/app/actions";
-import { AutoRefresh } from "@/components/auto-refresh";
 import { Character } from "@/components/character";
 import { Icon } from "@/components/icons";
-import { personStyle } from "@/components/person-style";
 import { doneLookup, streakText } from "@/components/streak-banner";
 import { SubmitButton } from "@/components/submit-button";
 import { getCheckins, getViewer } from "@/lib/data";
@@ -16,8 +14,7 @@ export const metadata: Metadata = { title: "Yesterday · moneylog" };
 const button = "grid min-h-15 w-full place-items-center rounded-full text-xl font-extrabold";
 
 export default async function YesterdayPage() {
-  const { me, partner, people } = await getViewer();
-  const checkins = await getCheckins();
+  const [{ me, partner, people }, checkins] = await Promise.all([getViewer(), getCheckins()]);
   const isDone = doneLookup(checkins);
   const day = me.yesterday;
   const name = weekday(day);
@@ -83,8 +80,7 @@ export default async function YesterdayPage() {
   }
 
   return (
-    <main className={`min-h-dvh ${personStyle[me.id].bg}`}>
-      <AutoRefresh />
+    <main className="min-h-dvh">
       <div className="mx-auto flex min-h-dvh max-w-md flex-col lg:min-h-200">
         <header className="px-4 pt-4.5">
           <Link href="/" aria-label="Back to today" className="grid size-11 place-items-center">

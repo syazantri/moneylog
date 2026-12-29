@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { AutoRefresh } from "@/components/auto-refresh";
 import { CategoryBars } from "@/components/category-bars";
 import { Character } from "@/components/character";
 import { DownloadLinks } from "@/components/download-links";
 import { LaptopBoard } from "@/components/laptop-board";
 import { MonthSwitcher } from "@/components/month-switcher";
-import { Nav } from "@/components/nav";
 import { personStyle } from "@/components/person-style";
 import { getBoard } from "@/lib/board";
 import { monthOf } from "@/lib/dates";
@@ -18,9 +16,8 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
   const { me, people, month, totals } = board;
   return (
     <>
-      <AutoRefresh />
       <LaptopBoard {...board} />
-      <div className="flex min-h-dvh flex-col lg:hidden">
+      <div className="flex flex-1 flex-col lg:hidden">
         <header className="bg-sun px-3 pt-4 pb-3.5 text-center">
           <MonthSwitcher month={month} today={me.today} hrefFor={(m) => `/month?month=${m}`} />
           <div className="mt-2 font-hand text-[46px] leading-none">Rp {rupiah(totals.total)}</div>
@@ -50,7 +47,6 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
         <div className="mt-auto pb-10">
           <DownloadLinks />
         </div>
-        <Nav me={me} active="month" />
       </div>
     </>
   );
