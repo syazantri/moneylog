@@ -25,7 +25,7 @@ export function ColumnsSkeleton() {
 export function LaptopSkeleton() {
   return (
     <div className="hidden min-h-dvh flex-col lg:flex">
-      <div className="grid h-[167px] place-items-center bg-sun">
+      <div className="grid h-[200px] place-items-center bg-sun">
         <HoppingPair />
       </div>
       <div className="flex flex-1">
