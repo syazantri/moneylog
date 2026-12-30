@@ -44,6 +44,7 @@ const shapes = {
     </>
   ),
   note: <path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.5 9h7M8.5 13h3" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" strokeWidth="2.6" />,
   close: <path d="M6 6l12 12M18 6 6 18" strokeWidth="2.6" />,
 } satisfies Record<string, ReactNode> & Record<CategoryId, ReactNode>;
 

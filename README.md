@@ -40,7 +40,7 @@ npm run build
 - **Streak.** Worked out from check-ins in [`src/lib/streak.ts`](src/lib/streak.ts), never stored. It counts days that are over for both of you, so today isn't in it.
 - **Oops.** The first missed day each month is forgiven, for the two of you together: the streak stays but doesn't grow. The next miss resets it. An oops isn't used up while the streak is at 0.
 - **Only your own.** The server checks that an expense belongs to the name picked on that device. There's no login, so this prevents accidents, not mischief.
-- **Backups.** Free Supabase has none, so use "Download our data" on the Month screen (or the bottom right on a laptop) now and then. "Spreadsheet" is a CSV of expenses. "Full backup" is JSON with check-ins too.
+- **Backups.** Free Supabase has none, so tap the download icon on the Month screen (or at the bottom right on a laptop) now and then. "Spreadsheet" is a CSV of expenses. "Full backup" is JSON with check-ins too.
 
 ## Where things are
 

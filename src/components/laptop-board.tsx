@@ -5,7 +5,7 @@ import type { MonthTotals } from "@/lib/totals";
 import type { Checkin, Person } from "@/lib/types";
 import { CalendarGrid } from "./calendar-grid";
 import { CategoryBars } from "./category-bars";
-import { DownloadLinks } from "./download-links";
+import { DownloadButton } from "./download-button";
 import { Icon } from "./icons";
 import { MonthSwitcher } from "./month-switcher";
 import { PersonColumns, type DayColumn } from "./person-columns";
@@ -82,14 +82,14 @@ export function LaptopBoard({
             <span>Rp {rupiah(totals.total)}</span>
           </div>
           <CategoryBars totals={totals} people={people} />
-          <div className="mt-auto pt-4">
-            <DownloadLinks />
-            <p className="text-center text-[15px] text-muted">
+          <div className="mt-auto flex items-center justify-between pt-4 text-muted">
+            <p className="text-[15px]">
               You&apos;re {me.name}.{" "}
               <Link href="/who" className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Not you?
               </Link>
             </p>
+            <DownloadButton className="-mr-2.5" />
           </div>
         </aside>
       </main>
