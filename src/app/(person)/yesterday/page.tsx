@@ -6,12 +6,22 @@ import { Icon } from "@/components/icons";
 import { doneLookup, streakText } from "@/components/streak-banner";
 import { SubmitButton } from "@/components/submit-button";
 import { getCheckins, getViewer } from "@/lib/data";
-import { weekday } from "@/lib/dates";
+import { shortDate, weekday } from "@/lib/dates";
 import { computeStreak } from "@/lib/streak";
+import type { Person } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Yesterday · moneylog" };
 
 const button = "grid min-h-15 w-full place-items-center rounded-full text-xl font-extrabold";
+
+/**
+ * The last day the streak looks at, which is over for both people. From 22.00
+ * WIB it's already tomorrow in WIT, so for Dova it isn't yesterday.
+ */
+function untilText(me: Person, partner: Person) {
+  const last = me.yesterday < partner.yesterday ? me.yesterday : partner.yesterday;
+  return `Streak counts up to ${last === me.yesterday ? "yesterday, " : ""}${shortDate(last)}`;
+}
 
 export default async function YesterdayPage() {
   const [{ me, partner, people }, checkins] = await Promise.all([getViewer(), getCheckins()]);
@@ -90,7 +100,10 @@ export default async function YesterdayPage() {
         <div className="flex flex-1 flex-col items-center px-6 pb-7 text-center">
           <div className="mt-4.5 short:mt-0">{picture}</div>
           <h1 className="mt-7.5 font-hand text-[44px] leading-none short:mt-4">{title}</h1>
-          <p className="mt-3.5 mb-6 text-[19px]">{text}</p>
+          <p className="mt-3.5 text-[19px]">{text}</p>
+          <p className="mt-4 mb-6 rounded-full bg-white px-3.5 py-1.5 text-[15px] max-[340px]:text-[14px]">
+            {untilText(me, partner)}
+          </p>
           <div className="mt-auto flex w-full flex-col gap-3">{actions}</div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { addDays, shortDate, shortWeekday, weekday } from "@/lib/dates";
+import { addDays, weekday } from "@/lib/dates";
 import { computeStreak } from "@/lib/streak";
 import type { Checkin, Person } from "@/lib/types";
 import { Character } from "./character";
@@ -24,16 +24,6 @@ function statusText(
   return me.yesterday === partner.yesterday
     ? `${weekday(me.yesterday)} is filled in by both of you`
     : "You're both all caught up";
-}
-
-/**
- * The last day the streak looks at, which is over for both people. Late in the
- * evening in WIB it's already tomorrow in WIT, so for Dova it isn't yesterday.
- */
-function untilText(me: Person, partner: Person) {
-  const last = me.yesterday < partner.yesterday ? me.yesterday : partner.yesterday;
-  const date = `${shortWeekday(last)} ${shortDate(last)}`;
-  return `Counts up to ${last === me.yesterday ? `yesterday, ${date}` : date}`;
 }
 
 export function StreakBanner({
@@ -66,11 +56,6 @@ export function StreakBanner({
     />
   );
   const status = statusText(me, partner, isDone);
-  const until = (
-    <div className="mx-auto w-fit rounded-full bg-white px-3.5 py-1 text-[15px]">
-      {untilText(me, partner)}
-    </div>
-  );
 
   if (wide)
     return (
@@ -78,7 +63,6 @@ export function StreakBanner({
         {face(left)}
         <div className="-mx-2 text-center">
           <div className="font-hand text-[32px] leading-none">{streakText(count)}</div>
-          <div className="mt-1.5">{until}</div>
           {garland}
           <div className="mt-0.5">{status}</div>
         </div>
@@ -89,7 +73,6 @@ export function StreakBanner({
   return (
     <Link href="/yesterday" className="block px-4 py-3.5 text-center">
       <div className="font-hand text-[46px] leading-none">{streakText(count)}</div>
-      <div className="mt-2">{until}</div>
       <div className="mt-2 flex items-center justify-between">
         {face(left)}
         <div className="-mx-2.5">{garland}</div>
