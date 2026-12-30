@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CategoryBars } from "@/components/category-bars";
 import { Character } from "@/components/character";
-import { DownloadLinks } from "@/components/download-links";
+import { DownloadButton } from "@/components/download-button";
 import { LaptopBoard } from "@/components/laptop-board";
 import { MonthSwitcher } from "@/components/month-switcher";
 import { personStyle } from "@/components/person-style";
@@ -18,12 +18,13 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
     <>
       <LaptopBoard {...board} />
       <div className="flex flex-1 flex-col lg:hidden">
-        <header className="bg-sun px-3 pt-4 pb-3.5 text-center">
+        <header className="relative bg-sun px-3 pt-4 pb-3.5 text-center">
           <MonthSwitcher month={month} today={me.today} hrefFor={(m) => `/month?month=${m}`} />
           <div className="mt-2 font-hand text-[46px] leading-none">Rp {rupiah(totals.total)}</div>
           <div className="mt-1">
             spent by both of you{month === monthOf(me.today) && " so far"}
           </div>
+          <DownloadButton className="absolute right-3 bottom-1" />
         </header>
         <div className="flex">
           {people.map((person) => (
@@ -41,11 +42,8 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
             </div>
           ))}
         </div>
-        <div className="px-5 pt-4.5 pb-4">
+        <div className="px-5 pt-4.5 pb-10">
           <CategoryBars totals={totals} people={people} />
-        </div>
-        <div className="mt-auto pb-10">
-          <DownloadLinks />
         </div>
       </div>
     </>
