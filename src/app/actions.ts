@@ -3,7 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { RedirectType, redirect } from "next/navigation";
-import { PERSON_COOKIE, cookieOptions } from "@/lib/access";
+import {
+  ACCESS_COOKIE,
+  PERSON_COOKIE,
+  accessToken,
+  cookieOptions,
+  isLinkCode,
+} from "@/lib/access";
 import { getViewer, requireAccess } from "@/lib/data";
 import { db, type Tx } from "@/lib/db";
 import { isPersonId, type Person } from "@/lib/types";
@@ -132,6 +138,15 @@ export async function undoNoSpending(day: string) {
       where person_id = ${me.id} and day = ${day} and no_spending`;
   }
   revalidatePath("/", "layout");
+}
+
+/** The form on the locked screen. The right code lets this device in. */
+export async function unlock(_: { error: string }, form: FormData) {
+  const code = form.get("code");
+  if (typeof code !== "string" || !isLinkCode(code.trim()))
+    return { error: "That's not the code." };
+  (await cookies()).set(ACCESS_COOKIE, accessToken(), cookieOptions);
+  redirect("/");
 }
 
 export async function choosePerson(form: FormData) {

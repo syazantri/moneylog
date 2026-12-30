@@ -1,4 +1,5 @@
 import { Character } from "@/components/character";
+import { UnlockForm } from "@/components/unlock-form";
 
 export default function LockedPage() {
   return (
@@ -9,8 +10,9 @@ export default function LockedPage() {
       </div>
       <h1 className="mt-7 font-hand text-[44px] leading-none">Shh, we&apos;re napping</h1>
       <p className="mt-3 max-w-xs text-[19px]">
-        Open your private link on this device to wake us up.
+        Type your secret code to wake us up.
       </p>
+      <UnlockForm />
     </main>
   );
 }

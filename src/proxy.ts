@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, cookieOptions, hasAccess } from "@/lib/access";
 
 /**
- * Sends devices that haven't opened the private link to the locked page, and
+ * Sends devices that haven't entered the code to the locked page, and
  * keeps the cookie fresh on the ones that have. Pages and actions check access
  * again themselves.
  */
@@ -18,5 +18,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|k/|locked|icon.svg).*)"],
+  matcher: ["/((?!_next/|locked|icon.svg).*)"],
 };

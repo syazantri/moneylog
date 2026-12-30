@@ -1,7 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-// The private link is /k/<LINK_CODE>. Opening it leaves a cookie on the device,
-// and every page and action checks that cookie. The cookie holds a value derived
+// Typing LINK_CODE on the locked screen leaves a cookie on the device, and
+// every page and action checks that cookie. The cookie holds a value derived
 // from the code, so changing LINK_CODE locks out every device at once.
 
 export const ACCESS_COOKIE = "moneylog";
@@ -17,8 +17,8 @@ export const cookieOptions = {
 
 function linkCode() {
   const code = process.env.LINK_CODE;
-  if (!code || code.length < 24)
-    throw new Error("LINK_CODE is missing or shorter than 24 characters.");
+  // Any code will do, but with none set nobody gets in.
+  if (!code) throw new Error("LINK_CODE is missing.");
   return code;
 }
 

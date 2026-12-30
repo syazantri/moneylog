@@ -12,13 +12,13 @@ Next.js, TypeScript, Tailwind CSS and Supabase Postgres.
    | Name | What it is |
    |---|---|
    | `DATABASE_URL` | In Supabase, press **Connect** and copy the **Transaction pooler** string (port 6543). Put your database password in it. If the password has symbols, URL-encode them. |
-   | `LINK_CODE` | The secret part of your private link, at least 24 letters and numbers. Make one with `openssl rand -hex 24`. |
+   | `LINK_CODE` | The secret code you type to let a device in. A long random one is safest (`openssl rand -hex 24`), since wrong guesses aren't limited. |
 
-3. **Open your link** once on each phone and laptop: `https://your-site/k/<LINK_CODE>`. Then tap your name.
+3. **Open your site** once on each phone and laptop and type the code. Then tap your name.
 
 **Keep both in the same region.** This matters most for speed. Check the region in Supabase, then pick the matching one in Vercel under Settings > Functions, and redeploy. Singapore is the closest to you both.
 
-Keep `LINK_CODE` and `DATABASE_URL` out of the repository. If the link leaks, change `LINK_CODE` and redeploy: every device is locked out until it opens the new link.
+Keep `LINK_CODE` and `DATABASE_URL` out of the repository. If the code leaks, change `LINK_CODE` and redeploy: every device is locked out until it types the new one.
 
 ## Run it on your computer
 
@@ -26,7 +26,7 @@ Needs Node 22 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000/k/<LINK_CODE>
+npm run dev        # http://localhost:3000
 npm test           # streak, dates, input checks
 npm run typecheck
 npm run lint
@@ -46,7 +46,7 @@ npm run build
 
 ```
 supabase/schema.sql   database setup
-src/app               pages, server actions, private link, download
+src/app               pages, server actions, locked screen, download
 src/components        what you see
 src/lib               database, dates, streak, input checks
 src/app/globals.css   colours and fonts (Tailwind theme)

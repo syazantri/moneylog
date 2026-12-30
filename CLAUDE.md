@@ -9,13 +9,13 @@ A shared expense diary for two people, Sasa and Dova. Sasa owns this repo and ha
 - Talk a new feature or a visible change through before building it.
 - Use Tailwind for all styling. Sasa knows it best.
 - Run `npm test`, `npm run typecheck` and `npm run lint` before calling something done.
-- This repo may be public. Never commit `.env.local`, the private link, or real spending.
+- This repo may be public. Never commit `.env`, `.env.local`, the secret code, or real spending.
 
 ## Agreed for version 1
 
 - Each person logs their own spending. No splitting, no who-owes-whom, no income, no budgets.
 - Whole rupiah only. The app is in English.
-- No accounts. A private link lets a device in, then you tap your name once per device.
+- No accounts. Typing the secret code (`LINK_CODE`, no length rule) lets a device in, then you tap your name once per device.
 - You both see everything, but can only edit or delete your own expenses. The server enforces it.
 - An expense has an amount, a category, a required title (60 letters at most) and an optional description, called a "note" on screen.
 - Categories: Food, Snacks, Transport, Groceries, Bills, Health, Lifestyle, Other. The list is fixed. It lives in `src/lib/types.ts` and in a database check, so change both together.
