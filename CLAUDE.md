@@ -45,9 +45,9 @@ A shared expense diary for two people, Sasa and Dova. Sasa owns this repo and ha
 Cute and chill, inspired by the Setlog app but with its own identity. The mockup was approved, so keep to it unless Sasa asks for a change.
 
 - Gaegu 700 (`font-hand`) for titles, names and big totals. Nunito 600 and 800 for everything else.
-- Colours are theme tokens in `src/app/globals.css`: `ink`, `muted`, `sun` yellow, `sasa` pink, `dova` blue and `berry` for the add button.
+- Colours are theme tokens in `src/app/globals.css`: `ink`, `muted`, `sun` yellow, `sasa` pink, `dova` blue, `berry` for the add button and `line` brown for borders.
 - Sasa is a white bunny with a pink ribbon, on the left. Dova is a soft brown bear with a blue bow tie, on the right. Both are faces only, with a dark outline. A character sleeps while that person's yesterday is missing.
-- Big rounded shapes, flat colour, no borders. Tap targets are at least 44px.
+- Big rounded shapes and flat colour. The only borders are 2px brown (`line`): around expense cards, and where the yellow, pink and blue sections meet. Tap targets are at least 44px.
 - Phone first. From the `lg` breakpoint, Today, Calendar and Month all show `LaptopBoard` instead.
 - The `short:` variant tightens the add form so the whole keypad fits on small screens.
 

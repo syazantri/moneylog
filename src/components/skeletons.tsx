@@ -5,7 +5,7 @@ const block = "animate-appear rounded-[20px] bg-white/60";
 /** Sasa's and Dova's columns before their expenses arrive. */
 export function ColumnsSkeleton() {
   return (
-    <div className="flex flex-1">
+    <div className="flex flex-1 divide-x-2 divide-line border-t-2 border-line">
       {["bg-sasa", "bg-dova"].map((bg) => (
         <div
           key={bg}

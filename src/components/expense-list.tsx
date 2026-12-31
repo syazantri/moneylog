@@ -28,7 +28,7 @@ export function ExpenseList({
           type="button"
           aria-haspopup="dialog"
           onClick={() => setOpenId(expense.id)}
-          className="block w-full rounded-[20px] bg-white px-3 py-2.5 text-left border-2 border-[#8b5a3c]"
+          className="block w-full rounded-[20px] bg-white px-3 py-2.5 text-left border-2 border-line"
         >
           <span className="flex items-center gap-1.5 text-[15px] text-muted">
             <Icon name={expense.category} className="size-5.5 text-ink" />

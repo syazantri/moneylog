@@ -26,7 +26,7 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
           </div>
           <DownloadButton className="absolute right-3 bottom-1" />
         </header>
-        <div className="flex">
+        <div className="flex divide-x-2 divide-line border-t-2 border-line">
           {people.map((person) => (
             <div
               key={person.id}
