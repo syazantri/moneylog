@@ -26,15 +26,13 @@ export default async function MonthPage({ searchParams }: PageProps<"/month">) {
           </div>
           <DownloadButton className="absolute right-3 bottom-1" />
         </header>
-        <div className="flex divide-x-2 divide-line border-t-2 border-line">
+        <div className="flex divide-x-2 divide-line border-y-2 border-line">
           {people.map((person) => (
             <div
               key={person.id}
               className={`flex min-w-0 flex-1 flex-col items-center px-4 pt-3.5 pb-4 ${personStyle[person.id].bg}`}
             >
-              <div className="grid size-19.5 place-items-center rounded-full bg-white">
-                <Character person={person} className="size-15.5" />
-              </div>
+              <Character person={person} className="size-19.5" />
               <div>{person.name}</div>
               <div className="font-hand text-[29px] leading-[1.1] whitespace-nowrap">
                 {rupiah(totals.byPerson[person.id])}

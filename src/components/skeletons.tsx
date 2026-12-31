@@ -30,7 +30,7 @@ export function LaptopSkeleton() {
       </div>
       <div className="flex flex-1">
         <ColumnsSkeleton />
-        <div className="w-100 flex-none" />
+        <div className="w-100 flex-none border-l-2 border-line" />
       </div>
     </div>
   );

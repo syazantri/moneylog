@@ -7,7 +7,7 @@ export default function MonthLoading() {
       <LaptopSkeleton />
       <div className="flex flex-1 flex-col lg:hidden">
         <div className="h-[153px] bg-sun" />
-        <div className="flex h-[163px] divide-x-2 divide-line border-t-2 border-line">
+        <div className="flex h-[165px] divide-x-2 divide-line border-y-2 border-line">
           <div className="flex-1 bg-sasa" />
           <div className="flex-1 bg-dova" />
         </div>

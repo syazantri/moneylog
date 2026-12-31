@@ -63,7 +63,7 @@ export function LaptopBoard({
         <div className="flex min-w-0 flex-1">
           <PersonColumns columns={columns} me={me} />
         </div>
-        <aside className="flex w-100 flex-none flex-col gap-2.5 px-7 pt-4.5 pb-6">
+        <aside className="flex w-100 flex-none flex-col border-l-2 border-line gap-2.5 px-7 pt-4.5 pb-6">
           <MonthSwitcher
             month={month}
             today={me.today}

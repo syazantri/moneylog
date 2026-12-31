@@ -31,7 +31,10 @@ export function Nav({ me }: { me: PersonId }) {
     </Link>
   );
   return (
-    <nav className="sticky bottom-0 z-10 flex flex-none items-center bg-white px-3.5 pt-1.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] lg:hidden">
+    <nav
+      // Month is white above the menu, so the line only shows on the other tabs.
+      className={`sticky bottom-0 z-10 flex flex-none items-center border-t-2 bg-white px-3.5 pt-1.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] lg:hidden ${path === "/month" ? "border-white" : "border-line"}`}
+    >
       {item("/", <Icon name="home" />, "Today")}
       {item("/calendar", <Icon name="calendar" />, "Calendar")}
       <Link
