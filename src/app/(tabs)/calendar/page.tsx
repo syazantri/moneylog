@@ -24,7 +24,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
           />
           <CalendarGrid month={month} selected={day} me={me} people={people} checkins={checkins} />
         </div>
-        <div className="flex items-center justify-between bg-sun pr-3 pl-5">
+        <div className="flex items-center justify-between border-t-2 border-line bg-sun pr-3 pl-5">
           <h2 className="py-2.5 font-hand text-[25px]">
             {weekday(day)}, {longDate(day)}
           </h2>

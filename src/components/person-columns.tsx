@@ -10,7 +10,7 @@ export type DayColumn = { person: Person; day: string; expenses: Expense[] };
 export function PersonColumns({ columns, me }: { columns: DayColumn[]; me: Person }) {
   const daysDiffer = columns.some((c) => c.day !== columns[0].day);
   return (
-    <div className="flex flex-1 divide-x-2 divide-line border-t-2 border-line">
+    <div className="flex flex-1 divide-x-2 divide-line border-t-2 border-line lg:border-t-0">
       {columns.map(({ person, day, expenses }) => {
         const total = expenses.reduce((sum, e) => sum + e.amount, 0);
         return (

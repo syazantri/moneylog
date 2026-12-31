@@ -25,7 +25,7 @@ export function CategoryBars({ totals, people }: { totals: MonthTotals; people: 
                   key={p.id}
                   title={`${p.name}: ${rupiah(byPerson[p.id])}`}
                   style={{ width: `${(byPerson[p.id] / biggest) * 100}%` }}
-                  className={`min-w-1.5 rounded-[3px] first:rounded-l-[10px] last:rounded-r-[10px] ${personStyle[p.id].bar}`}
+                  className={`min-w-1.5 rounded-[3px] border border-line first:rounded-l-[10px] last:rounded-r-[10px] ${personStyle[p.id].bar}`}
                 >
                   <span className="sr-only">
                     {p.name} {rupiah(byPerson[p.id])}

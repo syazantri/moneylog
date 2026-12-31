@@ -9,7 +9,7 @@ export default function CalendarLoading() {
         <div className="grid h-[388px] place-items-center">
           <HoppingPair />
         </div>
-        <div className="h-[51px] bg-sun" />
+        <div className="h-[53px] border-t-2 border-line bg-sun" />
         <ColumnsSkeleton />
       </div>
     </>

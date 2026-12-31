@@ -35,7 +35,7 @@ export function LaptopBoard({
   const thisMonth = month === monthOf(me.today);
   return (
     <div className="hidden min-h-dvh flex-col lg:flex">
-      <header className="flex items-center justify-between gap-7 bg-sun px-8 pt-5 pb-4.5">
+      <header className="flex items-center justify-between gap-7 border-b-2 border-line bg-sun px-8 pt-5 pb-4.5">
         <div className="min-w-50">
           <h1 className="font-hand text-[40px] leading-none">
             {isToday ? "Today" : weekday(day)}
