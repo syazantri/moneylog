@@ -26,7 +26,7 @@ export function TapGlow({ className }: { className: string }) {
   );
 }
 
-/** Bunny and dino hopping in turn. Waits a beat, so quick pages don't flash it. */
+/** Bunny and bear hopping in turn. Waits a beat, so quick pages don't flash it. */
 export function HoppingPair({ className = "size-23" }: { className?: string }) {
   return (
     <div role="status" className="flex animate-appear items-end justify-center">

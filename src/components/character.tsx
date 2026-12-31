@@ -1,105 +1,117 @@
 import type { Person } from "@/lib/types";
 
-const line = {
-  fill: "none",
-  stroke: "#4a3530",
-  strokeWidth: 3,
-  strokeLinecap: "round",
-} as const;
+const INK = "#4a3530";
 
-function Cheeks({ left, right, y }: { left: number; right: number; y: number }) {
-  return (
-    <g fill="#e8536f" opacity=".45">
-      <ellipse cx={left} cy={y} rx="7" ry="4.5" />
-      <ellipse cx={right} cy={y} rx="7" ry="4.5" />
-    </g>
-  );
-}
-
-function Eyes({ left, right, y, asleep }: { left: number; right: number; y: number; asleep: boolean }) {
-  if (asleep)
-    return (
-      <path
-        {...line}
-        strokeWidth={3.4}
-        d={`M${left - 6} ${y + 1}q6 5 12 0M${right - 6} ${y + 1}q6 5 12 0`}
-      />
-    );
-  return (
-    <g fill="#4a3530">
-      <circle cx={left} cy={y} r="4.4" />
-      <circle cx={right} cy={y} r="4.4" />
-    </g>
-  );
-}
-
-function Bunny({ asleep }: { asleep: boolean }) {
+/** Both faces share a head, eyes, cheeks and mouth. The eyes sit at `y`. */
+function Face({ y, asleep }: { y: number; asleep: boolean }) {
   return (
     <>
-      <ellipse cx="42" cy="28" rx="12" ry="27" fill="#ffb8c6" transform="rotate(-8 42 28)" />
-      <ellipse cx="42" cy="31" rx="5" ry="17" fill="#ff94a9" transform="rotate(-8 42 31)" />
-      <ellipse cx="78" cy="28" rx="12" ry="27" fill="#ffb8c6" transform="rotate(10 78 28)" />
-      <ellipse cx="78" cy="31" rx="5" ry="17" fill="#ff94a9" transform="rotate(10 78 31)" />
-      <ellipse cx="60" cy="80" rx="43" ry="36" fill="#ffb8c6" />
-      <Cheeks left={32} right={88} y={90} />
-      <Eyes left={43} right={77} y={77} asleep={asleep} />
-      <path {...line} d="M55 86q2.5 4 5 0q2.5 4 5 0" />
+      <g fill="#ff94a9" stroke="none" opacity=".75">
+        <ellipse cx="54" cy="117" rx="11" ry="7.5" />
+        <ellipse cx="146" cy="117" rx="11" ry="7.5" />
+      </g>
+      {asleep ? (
+        <path d={`M61 ${y}q9 8 18 0M121 ${y}q9 8 18 0`} fill="none" />
+      ) : (
+        <g stroke="none">
+          <g fill={INK}>
+            <circle cx="70" cy={y} r="8" />
+            <circle cx="130" cy={y} r="8" />
+          </g>
+          <g fill="#fff">
+            <circle cx="72.5" cy={y - 3} r="2.5" />
+            <circle cx="132.5" cy={y - 3} r="2.5" />
+          </g>
+        </g>
+      )}
     </>
   );
 }
 
-const SPIKES = [
-  "translate(56 28)",
-  "translate(80 35) rotate(32)",
-  "translate(96 54) rotate(62)",
-  "translate(102 77) rotate(88)",
-];
+const HEAD = "M100 40C140 40 165 62 165 96C165 129 140 146 100 146C60 146 35 129 35 96C35 62 60 40 100 40z";
 
-function Dino({ asleep }: { asleep: boolean }) {
+/** Sasa's hair ribbon and Dova's bow tie are the same bow. */
+function Bow({ transform, fill, knot, line }: { transform: string; fill: string; knot: string; line: number }) {
   return (
-    <>
-      <g fill="#5a9fdb" stroke="#5a9fdb" strokeWidth="4" strokeLinejoin="round">
-        {SPIKES.map((transform) => (
-          <path key={transform} d="M-11 6Q-3 -6 0 -17Q3 -6 11 6z" transform={transform} />
-        ))}
+    <g transform={transform} fill={fill} strokeWidth={line}>
+      <path d="M0 0C-8 -13 -20 -13 -20 -6V8C-20 14 -8 12 0 0C8 -13 20 -13 20 -6V8C20 14 8 12 0 0z" />
+      <circle r="5.5" fill={knot} />
+    </g>
+  );
+}
+
+function Bunny({ asleep, line }: { asleep: boolean; line: number }) {
+  return (
+    <g fill="#fff">
+      <ellipse cx="70" cy="29" rx="19" ry="33" transform="rotate(-10 70 29)" />
+      <ellipse cx="131" cy="29" rx="19" ry="33" transform="rotate(12 131 29)" />
+      <g fill="#ffb8c6" stroke="none">
+        <ellipse cx="70" cy="30" rx="8" ry="19" transform="rotate(-10 70 30)" />
+        <ellipse cx="131" cy="28" rx="8" ry="19" transform="rotate(12 131 28)" />
       </g>
-      <path
-        d="M57 26C82 26 98 44 98 70C98 98 82 114 56 114C28 114 10 104 10 88C10 78 15 72 20 66C20 42 34 26 57 26z"
-        fill="#a9d3f5"
+      <path d={HEAD} />
+      <Face y={101} asleep={asleep} />
+      <path d="M91 107q4.5 6 9 0q4.5 6 9 0" fill="none" strokeWidth="5" />
+      <Bow
+        transform="translate(134 50) rotate(14) scale(1.3)"
+        fill="#ff94a9"
+        knot="#e8536f"
+        line={line / 1.4}
       />
-      <path
-        d="M12 84C14 74 34 71 54 71S94 74 95 84C96 102 80 114 56 114C28 114 10 104 12 84z"
-        fill="#d3e9fb"
-      />
-      <g fill="#7db9ea">
-        <circle cx="48" cy="79" r="2.2" />
-        <circle cx="62" cy="79" r="2.2" />
+    </g>
+  );
+}
+
+function Bear({ asleep, line }: { asleep: boolean; line: number }) {
+  return (
+    <g fill="#d9b08c">
+      <circle cx="56" cy="50" r="21" />
+      <circle cx="144" cy="50" r="21" />
+      <g fill="#f3d9bf" stroke="none">
+        <circle cx="57" cy="52" r="10" />
+        <circle cx="143" cy="52" r="10" />
       </g>
-      <Cheeks left={25} right={86} y={80} />
-      <Eyes left={40} right={72} y={63} asleep={asleep} />
-      <path {...line} d="M36 91q19 13 38 0" />
-      <path d="M43 95l3.5 7 4-4.8zM67 95l-3.5 7-4-4.8z" fill="#fff" />
-    </>
+      <path d={HEAD} />
+      <ellipse cx="100" cy="116" rx="25" ry="18" fill="#f8e8d6" stroke="none" />
+      <Face y={97} asleep={asleep} />
+      <ellipse cx="100" cy="107" rx="7" ry="5" fill={INK} stroke="none" />
+      <path d="M91 117q4.5 6 9 0q4.5 6 9 0" fill="none" strokeWidth="5" />
+      <Bow
+        transform="translate(100 152) scale(1.75 1.45)"
+        fill="#4a9fe0"
+        knot="#2f78b8"
+        line={line / 1.75}
+      />
+    </g>
   );
 }
 
 export function Character({
   person,
   asleep = false,
+  small = false,
   className,
 }: {
   person: Pick<Person, "id" | "name">;
   asleep?: boolean;
+  /** Thicker lines, for icon sizes. */
+  small?: boolean;
   className: string;
 }) {
+  const line = small ? 7 : 5.5;
+  const isSasa = person.id === "sasa";
   return (
     <svg
       role="img"
       aria-label={asleep ? `${person.name}, asleep` : person.name}
-      viewBox="0 0 120 120"
+      viewBox={isSasa ? "20 -9 160 160" : "20 17 160 160"}
+      stroke={INK}
+      strokeWidth={line}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={`block flex-none overflow-visible ${className}`}
     >
-      {person.id === "sasa" ? <Bunny asleep={asleep} /> : <Dino asleep={asleep} />}
+      {isSasa ? <Bunny asleep={asleep} line={line} /> : <Bear asleep={asleep} line={line} />}
     </svg>
   );
 }

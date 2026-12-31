@@ -135,7 +135,7 @@ export function ExpenseForm({
             {expense ? "Edit expense" : `${me.name} spent`}
           </h1>
           <div className="grid size-11.5 flex-none place-items-center rounded-full bg-white">
-            <Character person={me} className="size-9.5" />
+            <Character person={me} small className="size-9.5" />
           </div>
         </header>
 

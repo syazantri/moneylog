@@ -43,7 +43,7 @@ export function Nav({ me }: { me: PersonId }) {
         <Icon name="plus" className="size-8" />
       </Link>
       {item("/month", <Icon name="month" />, "Month")}
-      {item("/who", <Character person={{ id: me, name }} className="size-7.5" />, name)}
+      {item("/who", <Character person={{ id: me, name }} small className="size-7.5" />, name)}
     </nav>
   );
 }

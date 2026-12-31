@@ -52,7 +52,7 @@ export function StreakBanner({
     <Character
       person={person}
       asleep={!isDone(person, person.yesterday)}
-      className={wide ? "size-23" : "size-23 max-[370px]:size-19 max-[340px]:size-16"}
+      className={wide ? "size-19" : "size-19 max-[370px]:size-16 max-[340px]:size-14"}
     />
   );
   const status = statusText(me, partner, isDone);
